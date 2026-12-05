@@ -15,7 +15,12 @@ const subtitles = new Subtitles();
 let current = null;
 let recording = null;
 
-try { knn.load(JSON.parse(localStorage.getItem(KEY))); } catch { /* nothing saved yet */ }
+try {
+  knn.load(JSON.parse(localStorage.getItem(KEY)));
+} catch {
+  // nothing saved yet: start from the bundled letters so visitors can try it without training
+  try { knn.load(await (await fetch('./samples/sign-samples.json')).json()); } catch { /* start empty */ }
+}
 
 function save() {
   try { localStorage.setItem(KEY, JSON.stringify(knn)); } catch { /* storage unavailable */ }

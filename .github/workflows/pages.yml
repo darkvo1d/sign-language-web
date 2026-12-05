@@ -19,7 +19,7 @@ jobs:
         with:
           node-version: "22"
       - run: npm test
-      - run: mkdir _site && cp -r index.html style.css src _site/
+      - run: mkdir _site && cp -r index.html style.css src samples _site/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
