@@ -38,6 +38,19 @@ def test_left_handed_clip_is_mirrored_into_right_slot():
     assert (f[:, :21] == 0).all() and (f[:, 21:42] != 0).any()
 
 
+def test_member_bytes_matches_zipfile(tmp_path):
+    import zipfile
+    from preprocess import Source, member_bytes, open_zip
+    path = tmp_path / 'a.zip'
+    with zipfile.ZipFile(path, 'w') as z:
+        z.writestr('deflated/x.bin', b'hello ' * 5000, compress_type=zipfile.ZIP_DEFLATED)
+        z.writestr('stored.bin', b'raw bytes', compress_type=zipfile.ZIP_STORED)
+    source = Source(path)
+    with open_zip(source) as z:
+        for name in ['deflated/x.bin', 'stored.bin']:
+            assert member_bytes(source, z.getinfo(name)) == z.read(name)
+
+
 def test_model_trains_and_exports(tmp_path):
     """End to end on fake data: GPU (if present) training loop, checkpoint and ONNX export."""
     pytest.importorskip('onnx')

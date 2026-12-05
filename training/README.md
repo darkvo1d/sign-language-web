@@ -21,15 +21,17 @@ python -m venv .venv
 ## Get the data
 
 1. Sign in to Kaggle, open the competition and accept its rules.
-2. Kaggle → Settings → API → Create New Token. Save `kaggle.json` to `%USERPROFILE%\.kaggle\`.
-3. Download the zip (about 40 GB) to a drive with room. It does not need to be extracted:
+2. Kaggle → Settings → API → Create New Token. Save the token as `%USERPROFILE%\.kaggle\access_token`
+   (older tokens come as `kaggle.json`, which goes in the same folder). Never commit it.
+3. Stream and convert. Each clip is read straight out of Kaggle's zip with one range request, so the
+   40 GB archive is transferred once but never stored (about 50 minutes on a fast connection):
 
 ```powershell
-.venv\Scripts\kaggle competitions download -c asl-signs -p C:\datasets
-.venv\Scripts\python preprocess.py C:\datasets\asl-signs.zip   # writes data\asl_signs.npz (well under 1 GB)
+.venv\Scripts\python preprocess.py --per-sign 50   # quick balanced slice to try things
+.venv\Scripts\python preprocess.py                 # everything -> data\asl_signs.npz
 ```
 
-The zip can be deleted after preprocessing.
+A zip you already downloaded also works: `preprocess.py --zip path\to\asl-signs.zip`.
 
 ## Train
 
