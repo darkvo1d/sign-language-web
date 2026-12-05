@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Teach your browser sign language letters from your webcam. Video never leaves your device.">
+  <title>Sign Letters in the Browser</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <main>
+    <h1>Sign letters, live in your browser</h1>
+    <p>Record a few hand shapes, then watch them being recognised. Video stays on your device. Works for still poses only, so letters that need motion (J, Z) are out of scope.</p>
+    <div class="grid">
+      <div class="stage">
+        <video id="video" playsinline muted></video>
+        <canvas id="overlay"></canvas>
+        <p class="subtitles" id="subtitles" aria-live="polite"></p>
+      </div>
+      <section>
+        <button id="start">Start camera</button>
+        <p id="status" role="status">Camera is off.</p>
+        <div class="guess" id="guess" aria-live="polite">–</div>
+        <div id="confidence"></div>
+        <button id="clear">Clear subtitles</button>
+        <label for="label">Letter to teach</label>
+        <input id="label" maxlength="12" placeholder="A">
+        <button id="record" disabled>Record 40 frames</button>
+        <ul id="labels"></ul>
+        <button id="export">Export samples</button>
+        <label for="import">Import samples</label>
+        <input id="import" type="file" accept="application/json">
+      </section>
+    </div>
+  </main>
+  <script type="module" src="./src/app.js"></script>
+</body>
+</html>
