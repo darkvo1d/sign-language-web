@@ -14,7 +14,30 @@ kept in your browser and used instead.
 ```bash
 npm run serve   # then open http://localhost:8000
 npm test        # Node 22+, no install needed
+npm run evaluate   # hold-out accuracy for samples/sign-samples.json (or pass another export)
 ```
+
+## Measured accuracy
+
+`npm run evaluate` on the starter letters (1,040 frames, 24 letters). The last 10 frames of each
+letter are held out as a block, since neighbouring frames of one recording are near-duplicates.
+
+| k | maxDistance | accuracy |
+|---|---|---|
+| 1 | 0.6 | 95.4% |
+| 5 (app default) | 1.2 (app default) | 92.5% |
+| 9 | 0.6 | 90.0% |
+
+Most mistakes at the best setting: T ↔ U (8 of 240) and X → W (3).
+
+These are same-session numbers, so they are optimistic: test frames come from the same recording,
+person and lighting as the training frames. A fair cross-session figure needs a second recording of
+every letter.
+
+**Known data issue.** T and W were each recorded twice. The second T take matches U, not T, and the
+second W take does not match the first W. Testing those second takes against everything else gives
+2.5%, which reflects the labels, not the classifier. They cause the T/U and X/W confusions above and
+are due to be removed or re-recorded.
 
 ## Deploy
 
