@@ -1,0 +1,9 @@
+# torch with CUDA: pip install torch --index-url https://download.pytorch.org/whl/cu128
+torch
+numpy
+pandas
+pyarrow
+onnx
+onnxscript
+kaggle
+pytest
