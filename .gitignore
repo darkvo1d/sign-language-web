@@ -2,3 +2,8 @@ node_modules/
 _site/
 .env
 .impeccable/
+training/.venv/
+training/data/
+training/runs/
+__pycache__/
+training/*.log
