@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Sign ASL words at your webcam and see them as subtitles. Video never leaves your device.">
+  <title>Sign Words in the Browser</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <main>
+    <p><a href="./index.html">← Letters</a></p>
+    <h1>Sign words, live in your browser</h1>
+    <p>Sign one word, then drop your hands out of view: the word is added to the subtitles.
+      Knows 250 everyday ASL signs. Video stays on your device.</p>
+    <div class="grid">
+      <div class="stage">
+        <video id="video" playsinline muted></video>
+        <canvas id="overlay"></canvas>
+        <p class="subtitles" id="subtitles" aria-live="polite"></p>
+      </div>
+      <section>
+        <button id="start">Start camera</button>
+        <p id="status" role="status">Camera is off.</p>
+        <div class="guess" id="guess">–</div>
+        <ol id="top" class="top"></ol>
+        <button id="clear">Clear subtitles</button>
+      </section>
+    </div>
+
+    <h2>Try these first</h2>
+    <p>Real examples from people the model never trained on. Click one to replay it. Shown as you would see
+      the signer, facing you. These are recognised 96–100% of the time on new signers; try
+      “hungry food please”.</p>
+    <div class="demos" id="demos"></div>
+
+    <details>
+      <summary>All 250 signs it knows</summary>
+      <p id="all-signs"></p>
+    </details>
+  </main>
+  <script type="module" src="./src/words.js"></script>
+</body>
+</html>

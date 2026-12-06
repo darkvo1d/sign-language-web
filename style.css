@@ -17,3 +17,12 @@ li { background: var(--surface); border-radius: 999px; padding: 2px 6px 2px 14px
 li button { padding: 0 8px; border: 0; }
 .subtitles { position: absolute; left: 0; right: 0; bottom: 16px; margin: 0 auto; width: fit-content; max-width: 90%; transform: scaleX(-1); /* undo the mirrored stage */ padding: 4px 14px; border-radius: 8px; background: #000c; color: #fff; font-size: 1.6rem; font-weight: 600; letter-spacing: .08em; white-space: pre-wrap; }
 .subtitles:empty { display: none; }
+a { color: var(--accent); }
+h2 { margin-top: 48px; }
+.top { list-style: decimal inside; display: block; color: var(--muted); }
+.top li { background: none; padding: 0; }
+.demos { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+.demos button { display: flex; flex-direction: column; align-items: center; gap: 6px; text-transform: capitalize; }
+.demos canvas { width: 100%; aspect-ratio: 1; }
+details { margin-top: 32px; color: var(--muted); }
+summary { cursor: pointer; color: var(--text); }
