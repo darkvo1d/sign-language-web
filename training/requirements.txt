@@ -7,3 +7,4 @@ onnx
 onnxscript
 kaggle
 pytest
+onnxruntime
