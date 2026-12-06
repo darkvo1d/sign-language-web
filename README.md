@@ -3,6 +3,17 @@
 Webcam hand tracking with MediaPipe Hand Landmarker and a k-nearest-neighbours classifier you
 train yourself in seconds. Static site, no server, video never leaves the device.
 
+## Words (`words.html`)
+
+Sign one ASL word at a time and it is added to the subtitles. A 1D CNN (inverted-residual blocks) reads
+32 frames of MediaPipe hand and upper-body points and picks one of 250 everyday signs. It was trained
+with PyTorch on a GPU from Google's [asl-signs](https://www.kaggle.com/competitions/asl-signs) Kaggle
+data (21 signers) and runs in the page with onnxruntime-web. Training code: [training/](training/).
+
+- 78.5% top-1 on 3 signers held out from training entirely.
+- About 60% in a first informal live test by the author, in poor lighting.
+- Recognises single signs, not ASL grammar: the output is a list of words, not an English sentence.
+
 ## Starter letters
 
 On first visit the page loads `samples/sign-samples.json`: 24 still ASL letters (A–Y without J and Z)
