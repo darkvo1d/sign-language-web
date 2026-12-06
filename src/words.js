@@ -106,7 +106,7 @@ function run(handDetector, poseDetector) {
           }
         } else if (segmenter.frames.length >= 8 && segmenter.frames.length % 6 === 0) {
           showTop(await classify(segmenter.frames)); // live guess while signing
-          $('status').textContent = 'Signing… drop your hands when done.';
+          $('status').textContent = 'Signingâ€¦ drop your hands when done.';
         }
       } finally {
         busy = false;
@@ -120,7 +120,7 @@ function run(handDetector, poseDetector) {
 $('start').onclick = async () => {
   $('start').disabled = true;
   try {
-    $('status').textContent = 'Loading hand, body and word models…';
+    $('status').textContent = 'Loading hand, body and word modelsâ€¦';
     const files = await FilesetResolver.forVisionTasks(WASM);
     const [[hands, pose], loaded] = await Promise.all([createDetectors(files), ort.InferenceSession.create('./models/word-signs.onnx')]);
     session = loaded;
@@ -144,11 +144,11 @@ const BONES = [...HAND_BONES, ...HAND_BONES.map(([a, b]) => [a + 21, b + 21]), .
 
 function drawDemo(ctx, points) {
   const { width: w, height: h } = ctx.canvas;
-  const at = ([x, y]) => [w / 2 + x * w * 0.3, h * 0.35 + y * w * 0.3];
+  const at = ([x, y]) => [w / 2 + x * w * 0.45, h * 0.45 + y * w * 0.45]; // 1 shoulder width = 45% of the card
   const seen = ([x, y]) => x !== 0 || y !== 0;
   ctx.clearRect(0, 0, w, h);
   ctx.strokeStyle = '#ff7a3d';
-  ctx.lineWidth = 2;
+  ctx.lineWidth = 2.5;
   for (const [a, b] of BONES) {
     if (!seen(points[a]) || !seen(points[b])) continue;
     ctx.beginPath();
@@ -158,7 +158,7 @@ function drawDemo(ctx, points) {
   }
   if (seen(points[42])) { // head
     ctx.beginPath();
-    ctx.arc(...at(points[42]), w * 0.08, 0, Math.PI * 2);
+    ctx.arc(...at(points[42]), w * 0.1, 0, Math.PI * 2);
     ctx.stroke();
   }
 }

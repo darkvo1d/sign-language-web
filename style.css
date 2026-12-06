@@ -6,7 +6,7 @@ p, #confidence { color: var(--muted); }
 .grid { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 24px; }
 @media (max-width: 760px) { .grid { grid-template-columns: 1fr; } }
 .stage { position: relative; align-self: start; aspect-ratio: 4 / 3; background: var(--surface); border-radius: 18px; overflow: hidden; transform: scaleX(-1); }
-video, canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.stage video, .stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 section { display: flex; flex-direction: column; gap: 10px; }
 button, input { font: inherit; padding: 10px 14px; border-radius: 10px; border: 1px solid #ffffff29; background: var(--surface); color: var(--text); }
 button { cursor: pointer; } button:disabled { opacity: .45; cursor: default; }
