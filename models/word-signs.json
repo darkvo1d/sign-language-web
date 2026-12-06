@@ -252,7 +252,7 @@
   "zipper"
  ],
  "frames": 32,
- "val_accuracy": 0.7847,
+ "val_accuracy": 0.7882,
  "val_participants": [
   55372,
   61333,

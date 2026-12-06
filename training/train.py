@@ -18,17 +18,25 @@ HERE = Path(__file__).parent
 
 
 def augment(x):
-    """Random rotation, scale and shift per clip; points that were missing (all zero) stay zero."""
-    b = x.shape[0]
-    pts = x.view(b, x.shape[1], -1, 2)
+    """Random timing, rotation, scale, aspect and shift per clip; points that were missing (all zero) stay zero."""
+    b, t = x.shape[:2]
+    # timing: stretch a random 70-100% window back to t frames (signing speed, early or late hand drop)
+    length = 0.7 + 0.3 * torch.rand(b, 1, device=x.device)
+    start = (1 - length) * torch.rand(b, 1, device=x.device)
+    idx = ((start + length * torch.linspace(0, 1, t, device=x.device)) * (t - 1)).round().long()
+    x = x.gather(1, idx.unsqueeze(-1).expand(-1, -1, x.shape[2]))
+
+    pts = x.view(b, t, -1, 2)
     present = (pts != 0).any(-1, keepdim=True)
     angle = (torch.rand(b, device=x.device) - 0.5) * math.radians(30)
     cos, sin = torch.cos(angle), torch.sin(angle)
     rot = torch.stack([torch.stack([cos, -sin], -1), torch.stack([sin, cos], -1)], -2)  # (B, 2, 2)
     scale = 0.8 + 0.4 * torch.rand(b, 1, 1, 1, device=x.device)
+    aspect = torch.exp((torch.rand(b, 1, 1, 1, device=x.device) - 0.5) * 0.6)  # x/y stretch 0.74-1.35: camera shape
+    stretch = torch.cat([aspect, 1 / aspect], -1)
     shift = (torch.rand(b, 1, 1, 2, device=x.device) - 0.5) * 0.2
-    pts = torch.einsum('btpi,bji->btpj', pts, rot) * scale + shift
-    return (pts * present).view_as(x)
+    pts = torch.einsum('btpi,bji->btpj', pts, rot) * scale * stretch + shift
+    return (pts * present).reshape(b, t, -1)
 
 
 def evaluate(model, X, y, batch):
