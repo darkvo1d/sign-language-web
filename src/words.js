@@ -58,6 +58,14 @@ function showTop(top) {
   }));
 }
 
+// Lets the signer tell a tracking miss (red) from a model miss (green, but wrong word).
+function showTracking(id, name, ok) {
+  const el = $(id);
+  if (el.dataset.ok === String(ok)) return;
+  el.dataset.ok = ok;
+  el.textContent = `${name} ${ok ? '✓' : '✗'}`;
+}
+
 function drawLive(frame) {
   const ctx = canvas.getContext('2d');
   canvas.width = video.videoWidth;
@@ -91,6 +99,8 @@ function run(handDetector, poseDetector) {
       const hands = (handResult.landmarks ?? []).map((points, i) => ({ points, label: handResult.handedness[i][0].categoryName }));
       const frame = toFrame(hands, pose);
       drawLive(frame);
+      showTracking('t-hands', 'Hands', Boolean(frame.left || frame.right));
+      showTracking('t-body', 'Shoulders', Boolean(pose && pose[11].visibility > 0.5 && pose[12].visibility > 0.5));
       const clip = segmenter.push(frame);
       busy = true;
       try {
