@@ -13,8 +13,8 @@ data (21 signers) and runs in the page with onnxruntime-web. Training code: [tra
 - 78.8% top-1 on 3 signers held out from training entirely.
 - Training randomly stretches width and height and shifts timing. Without that, a landscape-vs-portrait
   camera stretch cut held-out accuracy from 78.5% to about 59%; with it, accuracy stays at about 78%.
-- The first model scored about 60% in an informal live test by the author, in poor lighting; the
-  current model has not had a live test yet.
+- The first model scored about 60% in an informal live test by the author, in poor lighting. In the
+  author's live test the current model did better; that has not been measured yet.
 - Recognises single signs, not ASL grammar: the output is a list of words, not an English sentence.
 
 ## Starter letters
